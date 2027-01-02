@@ -68,11 +68,14 @@ DownloadModsDialog::DownloadModsDialog(BaseInstance *instance, ModFolderModel &m
     GuiUtil::resizeToScreen(this, QSize(900, 640));
     auto layout = new QVBoxLayout(this);
     auto searchBar = new QHBoxLayout;
+    auto source = new QComboBox;
+    source->addItem(APPLICATION->getThemedIcon("modrinth"), "Modrinth");
     m_search = new QLineEdit;
-    m_search->setPlaceholderText(tr("Search Modrinth mods"));
+    m_search->setPlaceholderText(tr("Search mods"));
     m_search->setClearButtonEnabled(true);
     auto find = new QPushButton(tr("Search"));
     find->setDefault(true);
+    searchBar->addWidget(source);
     searchBar->addWidget(m_search, 1);
     searchBar->addWidget(find);
     auto loaderName = loader == "neoforge" ? QString("NeoForge") : loader.left(1).toUpper() + loader.mid(1);
