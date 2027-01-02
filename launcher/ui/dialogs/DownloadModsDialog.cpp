@@ -11,6 +11,7 @@
 #include "ui/widgets/ElidedLabel.h"
 #include "ui/GuiUtil.h"
 
+#include <QAbstractItemView>
 #include <QBuffer>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -70,6 +71,8 @@ DownloadModsDialog::DownloadModsDialog(BaseInstance *instance, ModFolderModel &m
     auto searchBar = new QHBoxLayout;
     auto source = new QComboBox;
     source->addItem(APPLICATION->getThemedIcon("modrinth"), "Modrinth");
+    // The popup is otherwise as narrow as the closed box, which cuts off the names.
+    source->view()->setMinimumWidth(source->view()->sizeHintForColumn(0) + 2 * source->view()->frameWidth());
     m_search = new QLineEdit;
     m_search->setPlaceholderText(tr("Search mods"));
     m_search->setClearButtonEnabled(true);
