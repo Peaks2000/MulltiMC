@@ -85,7 +85,7 @@ DownloadModsDialog::DownloadModsDialog(BaseInstance *instance, ModFolderModel &m
     searchBar->addWidget(m_search, 1);
     searchBar->addWidget(find);
     auto loaderName = loader == "neoforge" ? QString("NeoForge") : loader.left(1).toUpper() + loader.mid(1);
-    auto target = new QLabel(tr("Minecraft %1 · %2").arg(minecraft, loaderName));
+    auto target = new QLabel(tr("Minecraft %1 %2").arg(minecraft, loaderName));
     target->setTextFormat(Qt::PlainText);
     searchBar->addSpacing(8);
     searchBar->addWidget(target);
